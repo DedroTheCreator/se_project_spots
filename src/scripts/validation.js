@@ -1,4 +1,4 @@
-const settings = {
+export const settings = {
   formSelector: ".modal__form",
   inputSelector: ".modal__input",
   submitButtonSelector: ".modal__submit-btn",
@@ -82,7 +82,7 @@ const setEventListeners = (formEl, config) => {
   });
 };
 
-function resetFormValidation(formEl, config) {
+export function resetFormValidation(formEl, config) {
   const inputList = Array.from(formEl.querySelectorAll(config.inputSelector));
   inputList.forEach((inputEl) => hideInputError(formEl, inputEl, config));
 
@@ -90,11 +90,11 @@ function resetFormValidation(formEl, config) {
   toggleButtonState(inputList, buttonElement, config);
 }
 
-const enableValidation = (config) => {
+export const enableValidation = (config) => {
   const formList = Array.from(document.querySelectorAll(config.formSelector));
   formList.forEach((formEl) => {
     setEventListeners(formEl, config);
   });
 };
 
-enableValidation(settings);
+export { toggleButtonState };
