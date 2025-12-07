@@ -3,36 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="???" />
-    <meta name="author" content="???" />
+    <meta name="description" content="Spots project" />
+    <meta name="author" content="Your Name" />
     <meta name="keywords" content="HTML, CSS" />
-    <link rel="stylesheet" href="./pages/index.css" />
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
     <title>Spots</title>
   </head>
   <body>
     <div class="page">
+      <!-- Header -->
       <header class="header">
-        <img src="./images/logo.svg" alt="Spot logo" class="header__logo" />
+        <img id="header-logo" alt="Spot logo" class="header__logo" />
       </header>
+
+      <!-- Main content -->
       <main class="content">
+        <!-- Profile section -->
         <section class="profile page__section">
-          <img
-            src="./images/avatar.jpg"
-            alt="Bessie Coleman"
-            class="profile__avatar"
-          />
+          <div class="profile__avatar-container">
+            <button class="profile__avatar-btn">
+              <img
+                id="profile-pencil"
+                alt="pencil icon"
+                class="profile__pencil-icon"
+              />
+            </button>
+            <img
+              id="profile-avatar"
+              alt="Bessie Coleman"
+              class="profile__avatar"
+            />
+          </div>
           <div class="profile__column">
             <h1 class="profile__name">Bessie Coleman</h1>
             <p class="profile__description">Civil Aviator</p>
             <button type="button" class="profile__edit-btn">
-              <img src="./images/Group-2.svg" alt="pencil icon" />Edit Profile
+              <img id="profile-edit-pencil" alt="pencil icon" />Edit Profile
             </button>
           </div>
           <button type="button" class="profile__new-post-btn">
-            <img src="./images/Group-26.svg" alt="plus icon" />New Post
+            <img id="profile-plus" alt="plus icon" />New Post
           </button>
         </section>
+
+        <!-- Cards section -->
         <section class="cards page__section">
           <ul class="cards__list">
             <template id="card-template">
@@ -48,13 +62,13 @@
           </ul>
         </section>
       </main>
+
+      <!-- Footer -->
       <footer class="footer">
-        <img
-          src="./images/Footer.svg"
-          alt="footer logo"
-          class="footer__image"
-        />
+        <img id="footer-logo" alt="footer logo" class="footer__image" />
       </footer>
+
+      <!-- Edit profile modal -->
       <div class="modal" id="edit-profile-modal">
         <div class="modal__container">
           <button type="button" class="modal__close-btn">X</button>
@@ -93,13 +107,15 @@
           </form>
         </div>
       </div>
+
+      <!-- New post modal -->
       <div class="modal" id="new-post-modal">
         <div class="modal__container">
           <button type="button" class="modal__close-btn">X</button>
           <h3 class="modal__title">New post</h3>
           <form class="modal__form" id="card-form" novalidate>
             <label for="card-image-input" class="modal__label">
-              image link
+              Image link
               <input
                 id="card-image-input"
                 type="url"
@@ -110,14 +126,14 @@
               <span id="card-image-input-error" class="modal__error"></span>
             </label>
             <label for="post-caption-input" class="modal__label">
-              caption
+              Caption
               <input
                 id="post-caption-input"
                 type="text"
                 class="modal__input"
                 placeholder="Type your caption"
-                minlength="2"
-                maxlength="30"
+                minlength="1"
+                maxlength="100"
                 required
               />
               <span id="post-caption-input-error" class="modal__error"></span>
@@ -126,24 +142,79 @@
           </form>
         </div>
       </div>
-    </div>
 
-    <div class="modal modal_type_preview" id="preview-modal">
-      <div class="modal__image-container">
-        <button
-          aria-label="Close modal"
-          class="modal__close-btn modal__close-btn_type_preview"
-          type="button"
-        ></button>
-        <img
-          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-          alt=""
-          class="modal__image"
-        />
-        <p class="modal__caption">Golden Gate Bridge</p>
+      <!-- Preview modal -->
+      <div class="modal modal_type_preview" id="preview-modal">
+        <div class="modal__image-container">
+          <button
+            aria-label="Close modal"
+            class="modal__close-btn modal__close-btn_type_preview"
+            type="button"
+          ></button>
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+            class="modal__image"
+          />
+          <p class="modal__caption">Golden Gate Bridge</p>
+        </div>
+      </div>
+
+      <!-- Edit Avatar Modal -->
+      <div class="modal" id="edit-avatar-modal">
+        <div class="modal__container modal__container_avatar">
+          <button type="button" class="modal__close-btn">&times;</button>
+          <h2 class="modal__title">Edit Profile Avatar</h2>
+
+          <form class="modal__form" id="edit-avatar-form" novalidate>
+            <label for="avatar-input" class="modal__label">
+              Profile picture
+              <input
+                id="avatar-input"
+                type="url"
+                class="modal__input"
+                placeholder="Paste your avatar image URL"
+                required
+              />
+              <span id="avatar-input-error" class="modal__error"></span>
+            </label>
+
+            <button
+              type="submit"
+              id="saveBtn"
+              class="modal__submit-btn modal__submit-btn_avatar"
+            >
+              Save
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Delete Confirmation Modal -->
+      <div class="modal" id="delete-confirm-modal">
+        <div class="modal__container modal__container_delete">
+          <button type="button" class="modal__close-btn">&times;</button>
+          <p class="modal__message">
+            Are you sure you want to delete this image?
+          </p>
+
+          <div class="modal__btn-group">
+            <button
+              type="button"
+              id="confirm-delete-btn"
+              class="modal__submit-btn modal__submit-btn_delete"
+            >
+              Delete
+            </button>
+            <button
+              type="button"
+              id="cancel-delete-btn"
+              class="modal__cancel-btn"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
       </div>
     </div>
-    <script defer src="./scripts/validation.js"></script>
-    <script defer src="./scripts/index.js"></script>
   </body>
 </html>
